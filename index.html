@@ -25,5 +25,26 @@
   <body class="bg-[#F7F8F6] text-[#141D18] antialiased selection:bg-[#1B4D3E] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Fallback only when uncompiled root index.html is served directly (e.g. GitHub Pages set to "/ (root)" instead of "/docs" or "GitHub Actions").
+      (function () {
+        var isRawSource = !!document.querySelector('script[src*="/src/main.tsx"]');
+        if (!isRawSource) return;
+        window.setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount === 0) {
+            var path = window.location.pathname.replace(/\/index\.html$/, '/');
+            if (!path.endsWith('/')) path += '/';
+            fetch(path + 'docs/index.html', { method: 'HEAD' })
+              .then(function (res) {
+                if (res.ok) {
+                  window.location.replace(path + 'docs/');
+                }
+              })
+              .catch(function () {});
+          }
+        }, 900);
+      })();
+    </script>
   </body>
 </html>
