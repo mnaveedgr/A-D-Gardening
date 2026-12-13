@@ -26,6 +26,18 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Also populate docs/ so GitHub Pages "Deploy from a branch -> /docs" works out-of-the-box.
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.mkdirSync(docsDir, {recursive: true});
+            for (const entry of ['index.html', '.nojekyll', 'assets']) {
+              const srcEntry = path.join(distDir, entry);
+              if (fs.existsSync(srcEntry)) {
+                fs.cpSync(srcEntry, path.join(docsDir, entry), {recursive: true, force: true});
+              }
+            }
+          }
         },
       },
     ],
