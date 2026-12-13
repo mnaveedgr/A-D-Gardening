@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onRequestQuote }) => {
           }`}
         >
           <img
-            src="/assets/aistudio/DF03D588-03F5-4864-80F1-9EB3A3E83736_b730619a.png"
+            src="./assets/aistudio/DF03D588-03F5-4864-80F1-9EB3A3E83736_b730619a.png"
             alt={BUSINESS_INFO.companyName}
             referrerPolicy="no-referrer"
             className="h-9 sm:h-10 w-auto object-contain block"

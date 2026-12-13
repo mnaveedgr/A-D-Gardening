@@ -29,7 +29,7 @@ export const FooterSection: React.FC = () => {
             <div className="flex items-center gap-4 mb-4">
               <div className="h-11 rounded-md overflow-hidden bg-white px-2.5 py-1 shrink-0">
                 <ResilientImage
-                  src="/assets/aistudio/DF03D588-03F5-4864-80F1-9EB3A3E83736_b730619a.png"
+                  src="./assets/aistudio/DF03D588-03F5-4864-80F1-9EB3A3E83736_b730619a.png"
                   alt="A & D Gardening Services Ltd Logo"
                   fallbackTitle="A & D"
                   className="h-full w-auto object-contain"
