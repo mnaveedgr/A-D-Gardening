@@ -30,20 +30,30 @@
       (function () {
         var isRawSource = !!document.querySelector('script[src*="/src/main.tsx"]');
         if (!isRawSource) return;
-        window.setTimeout(function () {
+        var redirectOrShowHint = function () {
           var root = document.getElementById('root');
-          if (root && root.childElementCount === 0) {
-            var path = window.location.pathname.replace(/\/index\.html$/, '/');
-            if (!path.endsWith('/')) path += '/';
-            fetch(path + 'docs/index.html', { method: 'HEAD' })
-              .then(function (res) {
-                if (res.ok) {
-                  window.location.replace(path + 'docs/');
-                }
-              })
-              .catch(function () {});
-          }
-        }, 900);
+          if (!root || root.childElementCount > 0) return;
+          var path = window.location.pathname.replace(/\/index\.html$/, '/');
+          if (!path.endsWith('/')) path += '/';
+          fetch(path + 'docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace(path + 'docs/');
+              } else {
+                root.innerHTML =
+                  '<div style="font-family:system-ui,sans-serif;max-width:540px;margin:80px auto;padding:24px;border:1px solid #dce2da;border-radius:12px;background:#fff;color:#141d18">' +
+                  '<h1 style="margin:0 0 8px;font-size:20px">GitHub Pages Setup Required</h1>' +
+                  '<p style="margin:0;font-size:14px;line-height:1.6;color:#4a574f">In your GitHub repository, open <strong>Settings → Pages</strong> and set <strong>Source</strong> to <strong>GitHub Actions</strong> (or <strong>Deploy from a branch → /docs</strong>) so the built site is served instead of raw source files.</p>' +
+                  '</div>';
+              }
+            })
+            .catch(function () {});
+        };
+        if (window.location.hostname.endsWith('.github.io')) {
+          redirectOrShowHint();
+        } else {
+          window.setTimeout(redirectOrShowHint, 1000);
+        }
       })();
     </script>
   </body>
